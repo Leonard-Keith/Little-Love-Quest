@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f6">
+<title>The Little Love Quest ♡</title>
+<style>
+:root{--pink:#f5a9c7;--deep:#b85f88;--ink:#684b61;--cream:#fffaf7;--lav:#e9e2ff;--mint:#e4f5e9;--gold:#e8c170}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at 12% 15%,#fff 0 2px,transparent 3px),radial-gradient(circle at 83% 22%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff4f8,#f8f0ff 55%,#eef9f5);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);opacity:.45;pointer-events:none;z-index:-1}
+body:before{width:280px;height:280px;background:#ffd9e8;top:-90px;left:-100px}
+body:after{width:340px;height:340px;background:#e1d8ff;right:-130px;bottom:-140px}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{outline:3px solid #c77da2;outline-offset:3px}
+.wrap{width:min(920px,92vw);margin:auto;padding:28px 0 65px;transition:padding .3s ease}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:.04em;color:#b66b8d}
+.tiny{font-size:.82rem;color:#9a7890}
+.pill{background:#fff9;border:1px solid #fff;padding:8px 13px;border-radius:99px;box-shadow:0 5px 18px #bd8ca51a}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,46px);box-shadow:0 18px 55px #9f71901a;backdrop-filter:blur(10px)}
+.hero{text-align:center;position:relative;overflow:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;font-weight:800;color:#c27a9b}
+.hero h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:12px 0;color:#b9678d;letter-spacing:-.055em}
+.hero p{max-width:560px;margin:12px auto 22px;line-height:1.7}
+.moon{font-size:4rem;display:inline-block;filter:drop-shadow(0 8px 12px #edb5ce);animation:float 3.5s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+.btn{padding:13px 21px;border-radius:99px;background:linear-gradient(135deg,#f4a9c7,#d6b9f5);color:white;font-weight:800;box-shadow:0 8px 20px #d79abf55;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.08)}
+.btn.secondary{background:#fff;color:#b56b8e;border:1px solid #f3d5e2;box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:.8rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.hidden{display:none!important}
+.progress-area{display:flex;align-items:center;gap:12px;margin:18px 0}
+.track{height:10px;background:#f5e5ed;border-radius:20px;overflow:hidden;flex:1}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#f5a9c7,#c8b3f2);border-radius:20px;transition:width .5s}
+.stats{font-weight:800;color:#b76d90;font-size:.9rem;white-space:nowrap}
+.world-head{text-align:center;margin-bottom:20px}
+.world-head h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:7px 0;color:#a96083}
+.world-head p{line-height:1.6;margin:0 auto;max-width:600px}
+.quest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.quest{border-radius:22px;padding:18px 12px;text-align:center;background:linear-gradient(150deg,#fff8fb,#f8f3ff);border:1px solid #f5e5ee}
+.quest .emoji{font-size:2.1rem}
+.quest h3{margin:8px 0 4px;font-size:1rem}
+.quest p{font-size:.85rem;line-height:1.45;margin:0;color:#90768a}
+.quest.done{background:#f0fbf3;border-color:#ccebd5}
+.center{text-align:center}
+.challenge{max-width:650px;margin:auto;text-align:center}
+.challenge h2{color:#ad6688;font-size:2rem;margin:5px 0 10px}
+.challenge p{line-height:1.65}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto;max-width:520px}
+.choice{padding:15px;border:1px solid #f0dce7;background:#fff9fc;border-radius:17px;color:#815d75;font-weight:700;transition:.2s}
+.choice:hover{background:#ffedf5;transform:translateY(-2px)}
+.choice.correct{background:#eaf8ee;border-color:#b9e2c5}
+.choice.wrong{animation:shake .25s;background:#fff0f0}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.message{min-height:28px;color:#ae6a8b;font-weight:800;margin:8px}
+.heart-row{display:flex;justify-content:center;gap:12px;margin:18px 0}
+.heart{font-size:2rem;filter:grayscale(1);opacity:.35;transition:.3s}
+.heart.on{filter:none;opacity:1;transform:scale(1.15)}
+.memory-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.memory{min-height:125px;border-radius:18px;background:#fff7fb;border:1px solid #f1dce7;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;font-weight:700;color:#96627f}
+.memory span{display:block;font-size:1.8rem;margin-bottom:6px}
+.letter{background:linear-gradient(145deg,#fff8fb,#fffdf9);border:1px solid #f0d8e4;border-radius:22px;padding:clamp(20px,4vw,36px);text-align:left;line-height:1.9;white-space:pre-line}
+.letter h3{text-align:center;color:#b76d90;font-size:1.6rem;margin-top:0}
+.footer{text-align:center;color:#a88b9d;font-size:.8rem;margin-top:22px}
+.floaty{position:fixed;bottom:-30px;pointer-events:none;animation:rise 7s linear forwards;z-index:80}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.divider{height:1px;background:#f2e4eb;margin:22px 0}
+.small-note{font-size:.85rem;color:#9a8191}
+.editbox{max-width:600px;margin:18px auto 0;text-align:left;background:#fff8fb;padding:16px;border-radius:18px}
+.editbox label{display:block;font-size:.85rem;font-weight:800;margin:10px 0 5px}
+.editbox input{width:100%;border:1px solid #ecd5e1;background:#fff;border-radius:12px;padding:11px;color:var(--ink);font:inherit}
+
+.secret-trigger{cursor:pointer;user-select:none;display:inline-block;transition:transform .25s}
+.secret-trigger:hover{transform:scale(1.12)}
+
+/* ===== HARD CARD CIPHER BOX ===== */
+.cipher-box{
+  max-width:480px;
+  margin:16px auto;
+  padding:18px;
+  border-radius:20px;
+  background:#fff8fb;
+  border:1px solid #f0d6e4;
+}
+.cipher-seq{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:1.15rem;
+  font-weight:800;
+  letter-spacing:.14em;
+  color:#a44e77;
+  background:#fff;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px dashed #e7b8cf;
+  margin:10px 0;
+  word-break:break-word;
+}
+.cipher-clues{
+  text-align:left;
+  font-size:.86rem;
+  line-height:1.55;
+  color:#7c5971;
+  margin:10px 0 14px;
+  padding-left:18px;
+}
+
+/* ===== TIKTOK-STYLE ANIMATED BOUQUET ===== */
+.bouquet-stage{
+  position:relative;
+  width:min(400px,96%);
+  height:420px;
+  margin:18px auto 12px;
+  border-radius:26px;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 35%, rgba(255,194,220,.38) 0%, rgba(190,155,255,.16) 42%, rgba(28,18,38,.96) 100%);
+  box-shadow:0 22px 55px rgba(120,62,102,.32), inset 0 0 0 1px rgba(255,255,255,.22);
+  cursor:pointer;
+}
+.bq-glow{
+  position:absolute;
+  top:10%;
+  left:50%;
+  width:260px;
+  height:260px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,174,210,.55), rgba(214,175,255,.25) 55%, transparent 72%);
+  filter:blur(14px);
+  animation:pulseGlow 4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes pulseGlow{
+  0%,100%{transform:translateX(-50%) scale(.95);opacity:.75}
+  50%{transform:translateX(-50%) scale(1.1);opacity:1}
+}
+.bq-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform-origin:50% 92%;
+  animation:gentleSway 5.5s ease-in-out infinite;
+}
+@keyframes gentleSway{
+  0%,100%{transform:rotate(-1.6deg)}
+  50%{transform:rotate(1.6deg)}
+}
+.bloom{
+  transform-box:fill-box;
+  transform-origin:center;
+  transform:scale(0);
+  animation:bloomIn .95s cubic-bezier(.22,1.25,.36,1) forwards;
+}
+.b-stem{
+  stroke-dasharray:260;
+  stroke-dashoffset:260;
+  animation:drawStem 1.1s ease forwards;
+}
+@keyframes drawStem{to{stroke-dashoffset:0}}
+@keyframes bloomIn{
+  0%{transform:scale(0) rotate(-18deg);opacity:0}
+  70%{transform:scale(1.08) rotate(3deg);opacity:1}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+.bq-twinkle{
+  animation:twinkle 2.8s ease-in-out infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+.bq-floating-petal{
+  position:absolute;
+  pointer-events:none;
+  font-size:15px;
+  opacity:0;
+  animation:petalDrift linear infinite;
+}
+@keyframes petalDrift{
+  0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.65}
+  100%{transform:translateY(440px) translateX(30px) rotate(220deg);opacity:0}
+}
+.bq-hint{font-size:.78rem;color:#a8829a;margin-top:4px}
+
+/* ===== SIDE-STACKED RELIC RAIL (PERSISTS ACROSS THE REST OF THE SITE) ===== */
+.side-rail{
+  position:fixed;
+  top:50%;
+  right:18px;
+  transform:translateY(-50%);
+  width:248px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  z-index:40;
+  transition:transform .3s ease, opacity .3s ease;
+}
+.side-rail.collapsed{
+  transform:translateY(-50%) translateX(calc(100% + 26px));
+}
+.rail-toggle{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:45;
+  padding:10px 15px;
+  border-radius:99px;
+  background:linear-gradient(135deg,#f4a9c7,#d6b9f5);
+  color:#fff;
+  font-weight:800;
+  font-size:.82rem;
+  box-shadow:0 8px 22px rgba(182,107,141,.35);
+}
+.rail-card{
+  background:rgba(255,252,254,.92);
+  backdrop-filter:blur(12px);
+  border:1px solid #fff;
+  border-radius:20px;
+  padding:12px;
+  box-shadow:0 14px 36px rgba(159,113,144,.22);
+  text-align:center;
+}
+.rail-label{
+  font-size:.66rem;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#b9678d;
+  margin-bottom:6px;
+}
+
+/* Compact Bouquet inside Side Rail */
+.rail-bouquet-box{
+  position:relative;
+  width:100%;
+  height:185px;
+  border-radius:15px;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 35%, rgba(255,194,220,.42) 0%, rgba(190,155,255,.18) 45%, rgba(28,18,38,.96) 100%);
+  cursor:pointer;
+}
+.rail-caption{
+  font-size:.76rem;
+  font-weight:700;
+  color:#956782;
+  margin-top:7px;
+  line-height:1.35;
+}
+
+/* Compact Unrefusable Pass Card stacked right below Bouquet */
+.rail-pass{
+  border-radius:16px;
+  padding:3px;
+  background:linear-gradient(135deg,#ffd6e8,#fff2d6,#e5d6ff,#ffc9e3);
+  background-size:240% 240%;
+  animation:shimmerBg 6s ease infinite;
+}
+.rail-pass-inner{
+  position:relative;
+  background:linear-gradient(155deg,#fffbfd,#fff5f9 60%,#f9f3ff);
+  border:1.5px dashed #e6a8c6;
+  border-radius:13px;
+  padding:12px 11px;
+  overflow:hidden;
+}
+.rail-pass-inner:before{
+  content:"";
+  position:absolute;
+  top:-60%;
+  left:-60%;
+  width:220%;
+  height:220%;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.72) 50%,transparent 60%);
+  transform:rotate(12deg);
+  animation:foilSweep 4.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.rail-pass-title{
+  font-size:.9rem;
+  font-weight:900;
+  color:#b0527d;
+  margin:2px 0 6px;
+}
+.rail-pass-quote{
+  font-size:.77rem;
+  line-height:1.45;
+  color:#6c465f;
+  font-weight:700;
+  background:#fff;
+  border:1px solid #f4dce8;
+  border-radius:11px;
+  padding:9px 8px;
+  margin-bottom:8px;
+}
+.rail-pass-sub{
+  font-size:.69rem;
+  color:#956d85;
+  margin-bottom:8px;
+}
+.claimed-pill{
+  display:inline-block;
+  margin-top:6px;
+  padding:3px 10px;
+  border:1.5px solid #d45d8f;
+  color:#d45d8f;
+  border-radius:99px;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-size:.65rem;
+}
+
+@keyframes shimmerBg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes foilSweep{
+  0%{transform:translateX(-45%) rotate(12deg)}
+  60%,100%{transform:translateX(45%) rotate(12deg)}
+}
+
+/* Shift main container left on wide screens when side rail is active */
+@media(min-width:1360px){
+  body.has-side-rail .wrap{
+    margin-left:max(24px, calc(50vw - 600px));
+    margin-right:auto;
+  }
+}
+@media(max-width:1359px){
+  body.has-side-rail .wrap{
+    width:min(820px, calc(94vw - 264px));
+    margin-left:18px;
+    margin-right:auto;
+  }
+}
+@media(max-width:900px){
+  body.has-side-rail .wrap{
+    width:92vw;
+    margin:auto;
+  }
+  .side-rail{
+    top:auto;
+    bottom:64px;
+    right:14px;
+    transform:none;
+    width:min(265px,82vw);
+    max-height:72vh;
+    overflow-y:auto;
+  }
+  .side-rail.collapsed{
+    transform:translateX(calc(100% + 24px));
+  }
+}
+@media(max-width:650px){
+  .quest-grid,.choices,.memory-cards{grid-template-columns:1fr}
+  .top{align-items:flex-start}
+  .panel{border-radius:22px}
+  .stats{font-size:.8rem}
+  .bouquet-stage{height:380px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">♡ THE LITTLE LOVE QUEST</div>
+    <div class="pill tiny">A tiny world for Charmaine</div>
+  </div>
+
+  <section id="intro" class="panel hero">
+    <div class="moon" id="secretMoon" title="">🌙</div>
+    <div class="eyebrow">A little adventure, made just for you</div>
+    <h1>Hi, Baby!</h1>
+    <p>Somewhere between the stars and the softest clouds, there's a little world waiting for you. It has tiny puzzles, sweet surprises, and a message from someone who wishes he could give you the biggest hug right now.</p>
+    <p><strong>Ready to begin, Charmaine?</strong></p>
+    <button class="btn" onclick="startGame()">Start our little adventure ♡</button>
+    <div class="footer">Best played with a cozy drink and a little smile ✨</div>
+  </section>
+
+  <main id="game" class="hidden">
+    <div class="progress-area">
+      <div class="track"><div id="progress" class="fill"></div></div>
+      <div class="stats">♡ <span id="count">0</span>/6 hearts</div>
+    </div>
+
+    <section id="hub" class="panel">
+      <div class="world-head">
+        <div class="eyebrow">World one · The Garden of Us</div>
+        <h2>Follow the little hearts 🌷</h2>
+        <p>Three tiny quests are waiting in this garden. Finish each one to collect a heart and unlock the next part of your journey.</p>
+      </div>
+      <div class="quest-grid">
+        <div id="qcard1" class="quest"><div class="emoji">🌸</div><h3>Petal Puzzle</h3><p>Find the one that doesn't belong.</p></div>
+        <div id="qcard2" class="quest"><div class="emoji">🧩</div><h3>Heart's Riddle</h3><p>A little riddle about being close.</p></div>
+        <div id="qcard3" class="quest"><div class="emoji">💌</div><h3>Message in a Bottle</h3><p>Choose the sweetest answer.</p></div>
+      </div>
+      <div class="center" style="margin-top:24px"><button class="btn" id="beginQuest" onclick="openQuest(1)">Begin first quest ♡</button></div>
+    </section>
+
+    <section id="challenge" class="panel hidden">
+      <div class="challenge">
+        <div class="eyebrow" id="stage">Quest 1 of 3</div>
+        <div style="font-size:3rem" id="challengeEmoji">🌸</div>
+        <h2 id="challengeTitle">Petal Puzzle</h2>
+        <p id="question"></p>
+        <div id="choices" class="choices"></div>
+        <div id="feedback" class="message" aria-live="polite"></div>
+        <div class="heart-row"><span class="heart" id="h1">♥</span><span class="heart" id="h2">♥</span><span class="heart" id="h3">♥</span></div>
+        <button class="btn hidden" id="next" onclick="nextQuest()">Continue ♡</button>
+        <div style="margin-top:15px"><button class="btn secondary" onclick="backHub()">Back to garden</button></div>
+      </div>
+    </section>
+
+    <section id="sky" class="panel hidden">
+      <div class="world-head">
+        <div class="eyebrow">World two · The Sky of Memories</div>
+        <h2>Three little things to keep ☁️</h2>
+        <p>Tap each cloud to reveal a reminder. They're small words, but they're carrying a whole lot of love.</p>
+      </div>
+      <div class="memory-cards">
+        <button class="memory" onclick="reveal(this,'🌷','You make ordinary days feel softer and brighter.')"><span>☁️</span>Tap to open</button>
+        <button class="memory" onclick="reveal(this,'⭐','Even from far away, you are part of my every day.')"><span>☁️</span>Tap to open</button>
+        <button class="memory" onclick="reveal(this,'💗','I am always cheering for you, Baby. Always.')"><span>☁️</span>Tap to open</button>
+      </div>
+      <div class="center">
+        <p id="memoryStatus" class="message">0 of 3 clouds opened</p>
+        <button id="skyNext" class="btn hidden" onclick="showFinal()">Unlock the last little star ♡</button>
+      </div>
+    </section>
+
+    <section id="final" class="panel hidden">
+      <div class="world-head">
+        <div class="eyebrow">World three · The Starry Promise</div>
+        <h2>You found your way here, Baby ✨</h2>
+        <p>All the little hearts led to this. There's no timer, no score to beat—just something I wanted you to have.</p>
+      </div>
+      <div class="center" style="font-size:3rem">💗🌙💗</div>
+      <div class="letter">
+        <h3>For my Charmaine ♡</h3>
+        Baby,
+
+        It's a bit late because the letter I formerly sent broke, but here it is, my dearest Charmaine.
+
+        It's been a month now, and today marks our very FIRST monthsary! With this, I would like to say that I am proud we lasted a month without a problem, and I'm genuinely proud of us.
+
+        <strong>Happy 1st monthsary, my baby! 😊</strong>
+
+        The first time we met, I was just curious about you because of how cool and mysterious you looked. But now, look how far we've gone. That night when we made it official, I still remember it clear as day. We were talking about spicy questions and getting to know each other more.
+
+        Don't even get me started on how cute you looked when we had our first kiss. The way you were so embarrassed—omygahd, you were adorable! I'd wish to live that day once again just to see that adorable, embarrassed face again.
+
+        I'll always be here for you, and I will trust you with all that I can. But I hope you can forgive me if I'm too controlling or possessive, or if I keep asking you so many questions that make it look like I don't trust you. Honestly, I do. It's just that sometimes I can't keep my thoughts at a safe level, you know? I hope you understand that, my love.
+
+        Of course, with that said, I know that you have your own flaws. Even then, I will be patient and talk to you about the things I would like you to do as my loving girlfriend and the things I don't want you to do. I will be patient with you, just like how you're understanding of my needs and wants.
+
+        Don't worry about making mistakes, because part of a proper relationship is growing together through the good and the bad. I will be here to help you grow, just like how you are here for me.
+
+        One last thing, my love: there are things I might not notice you do for me, so I hope you can forgive me. There will also be times when I forget things or am unable to keep certain promises, but I promise to do my best. All I ask is that, even if you get mad, you tell me and let me do something to make it up to you.
+
+        I love you, from back then until now, and I will love you till the end. Let's make more memories together—ones that we won't regret or forget.
+
+        Happy monthsary, baby! I love you for who you are, no matter what insecurities you may have.
+
+        With all my love,
+        Your person ♡
+      </div>
+      <div class="divider"></div>
+      <div class="center">
+        <h2 style="color:#b76d90">One more surprise...</h2>
+        <p>There's a little confession and a memory corner waiting for you.</p>
+        <button class="btn" onclick="showSurprise()">Open your final surprise 💌</button>
+      </div>
+      <div id="surprise" class="hidden">
+        <div class="divider"></div>
+        <div class="panel" style="padding:22px;background:#fff8fb;box-shadow:none">
+          <div class="center"><div style="font-size:2.5rem">💞</div><h2 style="color:#b76d90">My little confession</h2></div>
+          <p style="line-height:1.8;text-align:center">I still get happy when I see your name pop up. I still wish I could turn every “I miss you” into a hug. And if I had to choose again, I'd still want to get to know you, laugh with you, and love you all over again.</p>
+          <div class="center"><h3 style="color:#b76d90">Our memory corner 📸</h3><p class="small-note">A few things I never want you to forget.</p></div>
+          <div class="editbox">
+            <label for="memory1">A favorite memory together</label><input id="memory1" value="The time we finally made it clear between us on the night of the 17th, as we sat on the grass at Burnham, asking spicy questions until I eventually got you to confess how you felt for me, my love. &lt;3">
+            <label for="memory2">Something I adore about you</label><input id="memory2" value="I love how you try your best to give me what I need and want, and how you're even willing to admit when you've made a mistake without making me feel bad about it.">
+            <label for="memory3">Something I'm looking forward to</label><input id="memory3" value="One day, we will travel far and beyond together, and I will take photographs of your smiles that shine as if the sun is shining down on you.">
+            <p class="small-note">These memories are already here for you to read and can still be edited on this page.</p>
+          </div>
+          <div class="center" style="margin-top:20px"><button class="btn secondary" onclick="restart()">Play our little quest again ↻</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="secretPage" class="panel hidden" style="margin-top:22px;text-align:center">
+    <div class="eyebrow">A little secret, just for you</div>
+    <h2 style="color:#b76d90">The Hidden Garden <span id="gardenMoon" class="secret-trigger">🌙</span></h2>
+    <p id="secretIntro">You found a little secret. Two tiny puzzles are waiting for you, Baby.</p>
+
+    <div id="secretPuzzle1">
+      <h3 style="color:#ad6688">A quiet shadow</h3>
+      <p>I follow you when the sun is shining, but disappear when night arrives. What am I?</p>
+      <input id="shadowAnswer" aria-label="First puzzle answer" placeholder="Your answer..." style="padding:12px;border:1px solid #ecd5e1;border-radius:12px;font:inherit;max-width:280px;width:100%">
+      <p id="shadowFeedback" class="message" aria-live="polite"></p>
+      <button class="btn" onclick="checkShadow()">Submit ♡</button>
+    </div>
+
+    <div id="secretPuzzle2" class="hidden">
+      <h3 style="color:#ad6688">A little alphabet magic</h3>
+      <p>Each number stands for its place in the alphabet. Decode this:</p>
+      <p style="font-size:1.6rem;font-weight:900;letter-spacing:.18em;color:#b76d90">2 · 1 · 2 · 25</p>
+      <input id="babyAnswer" aria-label="Second puzzle answer" placeholder="Your answer..." style="padding:12px;border:1px solid #ecd5e1;border-radius:12px;font:inherit;max-width:280px;width:100%">
+      <p id="babyFeedback" class="message" aria-live="polite"></p>
+      <button class="btn" onclick="checkBaby()">Unlock your surprise ♡</button>
+    </div>
+
+    <div id="bouquetReward" class="hidden">
+      <h2 style="color:#b76d90">For Charmaine, with love ♡</h2>
+      <p>You solved both little secrets. Here's a bouquet that will never wilt, made just for you.</p>
+
+      <!-- TIKTOK-STYLE ANIMATED BOUQUET -->
+      <div class="bouquet-stage" id="bouquetStage" onclick="burstHearts(event)" aria-label="Animated blooming flower bouquet for Charmaine">
+        <div class="bq-glow"></div>
+        <svg class="bq-svg" id="bouquetSvgMain" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <p class="bq-hint">Tap the bouquet to shower it in hearts ✨</p>
+      <p style="font-weight:800;color:#b76d90">A thousand flowers couldn't say it better. <span id="secretHeart" class="secret-trigger">♡</span></p>
+    </div>
+
+    <!-- DIFFICULT CIPHER PUZZLE FOR THE UNREFUSABLE CARD -->
+    <div id="cardCipherGate" class="hidden">
+      <div class="divider"></div>
+      <div class="cipher-box">
+        <div class="eyebrow">Vault Lock · Deepest Secret</div>
+        <h3 style="color:#ad6688;margin:6px 0">The Unrefusable Card Cipher</h3>
+        <p style="font-size:.92rem;line-height:1.55">
+          Only a true codebreaker can claim the card that I can <strong>never</strong> say no to. Decode this <strong>7-letter</strong> secret word:
+        </p>
+        <div class="cipher-seq">19 · 23 · 5 · 5 · 20 · 12 · 25</div>
+        <ul class="cipher-clues">
+          <li><strong>Step 1:</strong> Convert each number to its letter in the English alphabet (<code>1=A</code> … <code>26=Z</code>).</li>
+          <li><strong>Step 2:</strong> Shift each letter <strong>forward by 3</strong> positions (wrapping around <code>Z → A</code>) to find the real word.</li>
+        </ul>
+        <input id="cipherAnswer" aria-label="Card cipher answer" placeholder="Enter the 7-letter word..." style="padding:12px;border:1px solid #ecd5e1;border-radius:12px;font:inherit;max-width:280px;width:100%">
+        <p id="cipherFeedback" class="message" aria-live="polite"></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" onclick="checkCipher()">Unlock Card ♡</button>
+          <button class="btn secondary sm" onclick="toggleCipherHint()">Need a hint?</button>
+        </div>
+        <p id="cipherHint" class="small-note hidden" style="margin-top:10px">
+          Hint: <code>19</code> is <strong>S</strong> → +3 is <strong>V</strong>. The word starts with <strong>V</strong> and means something gentle/sweet!
+        </p>
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:18px"><button class="btn secondary" onclick="closeSecret()">Return to our little world</button></div>
+  </section>
+
+  <div class="footer">Made with love, from one side of the distance to the other ♡</div>
+</div>
+
+<!-- SIDE-STACKED RELICS (BOUQUET ON TOP OF CARD, VISIBLE ACROSS THE REST OF THE SITE) -->
+<aside id="sideRail" class="side-rail hidden" aria-label="Unlocked bouquet and unrefusable pass">
+  <div class="rail-card hidden" id="railBouquetCard">
+    <div class="rail-label">🌸 Forever Bouquet</div>
+    <div class="rail-bouquet-box" id="railBouquetStage" onclick="burstHearts(event)">
+      <div class="bq-glow" style="width:150px;height:150px"></div>
+      <svg class="bq-svg" id="bouquetSvgRail" viewBox="0 0 400 450" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="rail-caption">Tap flowers for hearts ♡</div>
+  </div>
+
+  <div class="rail-card hidden" id="railPassCard">
+    <div class="rail-label">💌 Secret Reward</div>
+    <div class="rail-pass">
+      <div class="rail-pass-inner">
+        <div class="rail-pass-title">Unrefusable Pass ♡</div>
+        <div class="rail-pass-quote">
+          “This is a card awarding you with the right to tell me to do something and I can <strong>NEVER</strong> refuse.”
+        </div>
+        <div class="rail-pass-sub">For Charmaine · Valid Forever</div>
+        <button class="btn sm" id="railClaimBtn" onclick="claimRailPass()">Claim Wish ♡</button>
+        <div id="railClaimedBadge" class="claimed-pill hidden">Claimed ♥</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<button id="railToggle" class="rail-toggle hidden" onclick="toggleSideRail()">Hide / Show ♡</button>
+
+<script>
+// Discreet entrance to the Hidden Garden: click the intro moon 5 times within 2 seconds
+let moonClicks = 0;
+let moonClickTimer;
+document.getElementById('secretMoon').addEventListener('click', () => {
+  moonClicks++;
+  clearTimeout(moonClickTimer);
+  moonClickTimer = setTimeout(() => {
+    moonClicks = 0;
+  }, 2000);
+
+  if (moonClicks >= 5) {
+    moonClicks = 0;
+    clearTimeout(moonClickTimer);
+    openSecret();
+  }
+});
+
+// Triggers that open the hard cipher challenge for the Unrefusable Card:
+// 1) Tap the moon emoji next to "The Hidden Garden" 3 times
+// 2) Tap the tiny ♡ at the end of the bouquet message
+let gardenMoonTaps = 0;
+let gardenMoonTimer;
+document.getElementById('gardenMoon').addEventListener('click', () => {
+  gardenMoonTaps++;
+  clearTimeout(gardenMoonTimer);
+  gardenMoonTimer = setTimeout(() => { gardenMoonTaps = 0; }, 1600);
+  if (gardenMoonTaps >= 3) {
+    gardenMoonTaps = 0;
+    revealCipherGate();
+  }
+});
+document.getElementById('secretHeart').addEventListener('click', revealCipherGate);
+
+function revealCipherGate(){
+  document.getElementById('cardCipherGate').classList.remove('hidden');
+  document.getElementById('cardCipherGate').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function toggleCipherHint(){
+  document.getElementById('cipherHint').classList.toggle('hidden');
+}
+
+function checkCipher(){
+  const ans = document.getElementById('cipherAnswer').value.trim().toUpperCase().replace(/[^A-Z]/g,'');
+  if (ans === 'SWEETLY') {
+    document.getElementById('cipherFeedback').textContent = 'Decoded! Your Unrefusable Pass is now stacked in the side rail ♡';
+    document.getElementById('railPassCard').classList.remove('hidden');
+    syncSideRail();
+    sparkles();
+    sparkles();
+  } else {
+    document.getElementById('cipherFeedback').textContent = 'Not quite, Baby! Map each number to A–Z first, then shift forward by 3 letters.';
+  }
+}
+
+function openSecret(){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('secretPage').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeSecret(){
+  document.getElementById('secretPage').classList.add('hidden');
+  if(!document.getElementById('game').classList.contains('hidden')){
+    document.getElementById('game').classList.remove('hidden');
+  } else {
+    document.getElementById('intro').classList.remove('hidden');
+  }
+  syncSideRail();
+}
+function checkShadow(){
+  const answer=document.getElementById('shadowAnswer').value.trim().toUpperCase();
+  if(answer==='SHADOW'){
+    document.getElementById('secretPuzzle1').classList.add('hidden');
+    document.getElementById('secretPuzzle2').classList.remove('hidden');
+  } else {
+    document.getElementById('shadowFeedback').textContent='Not quite, Baby. Think about what the sunlight makes follow you. ♡';
+  }
+}
+function checkBaby(){
+  const answer=document.getElementById('babyAnswer').value.trim().toUpperCase();
+  if(answer==='BABY'){
+    document.getElementById('secretPuzzle2').classList.add('hidden');
+    document.getElementById('bouquetReward').classList.remove('hidden');
+    renderBouquetInto('bouquetSvgMain');
+    renderBouquetInto('bouquetSvgRail');
+    startFloatingPetals();
+    document.getElementById('railBouquetCard').classList.remove('hidden');
+    syncSideRail();
+  } else {
+    document.getElementById('babyFeedback').textContent='Almost! Try turning each number into its alphabet letter. ♡';
+  }
+}
+
+function syncSideRail(){
+  const bouquetUnlocked = !document.getElementById('railBouquetCard').classList.contains('hidden');
+  const passUnlocked = !document.getElementById('railPassCard').classList.contains('hidden');
+  const rail = document.getElementById('sideRail');
+  const toggle = document.getElementById('railToggle');
+
+  if (bouquetUnlocked || passUnlocked) {
+    rail.classList.remove('hidden');
+    toggle.classList.remove('hidden');
+    if (!rail.classList.contains('collapsed')) {
+      document.body.classList.add('has-side-rail');
+    }
+  }
+}
+
+function toggleSideRail(){
+  const rail = document.getElementById('sideRail');
+  rail.classList.toggle('collapsed');
+  if (rail.classList.contains('collapsed')) {
+    document.body.classList.remove('has-side-rail');
+  } else {
+    document.body.classList.add('has-side-rail');
+  }
+}
+
+function claimRailPass(){
+  const btn = document.getElementById('railClaimBtn');
+  btn.disabled = true;
+  btn.textContent = 'Yours Forever ♡';
+  document.getElementById('railClaimedBadge').classList.remove('hidden');
+  sparkles();
+}
+
+function renderBouquetInto(svgId){
+  const svg = document.getElementById(svgId);
+  if (!svg) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const uid = svgId + '_';
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="${uid}paperBack" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f7dce9"/>
+        <stop offset="100%" stop-color="#e3d4f5"/>
+      </linearGradient>
+      <linearGradient id="${uid}paperFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff4f9"/>
+        <stop offset="100%" stop-color="#f2cfe2"/>
+      </linearGradient>
+      <linearGradient id="${uid}paperFold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffdce9"/>
+        <stop offset="100%" stop-color="#e7c3d8"/>
+      </linearGradient>
+      <linearGradient id="${uid}ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff8ab8"/>
+        <stop offset="100%" stop-color="#c95b91"/>
+      </linearGradient>
+      <radialGradient id="${uid}roseDeep" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#ffd1e3"/>
+        <stop offset="55%" stop-color="#f078a8"/>
+        <stop offset="100%" stop-color="#b83b72"/>
+      </radialGradient>
+      <radialGradient id="${uid}roseBlush" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#fff0f6"/>
+        <stop offset="60%" stop-color="#f9a6c8"/>
+        <stop offset="100%" stop-color="#d46293"/>
+      </radialGradient>
+      <radialGradient id="${uid}roseLav" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#f7f2ff"/>
+        <stop offset="60%" stop-color="#cbb2f6"/>
+        <stop offset="100%" stop-color="#8b6cc4"/>
+      </radialGradient>
+      <filter id="${uid}softGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="2.5" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g fill="#fff6cc" filter="url(#${uid}softGlow)">
+      <circle class="bq-twinkle" cx="62" cy="86" r="2.8" style="animation-delay:.2s"/>
+      <circle class="bq-twinkle" cx="338" cy="72" r="3.2" style="animation-delay:.9s"/>
+      <circle class="bq-twinkle" cx="88" cy="182" r="2.2" style="animation-delay:1.4s"/>
+      <circle class="bq-twinkle" cx="320" cy="196" r="2.6" style="animation-delay:.5s"/>
+      <circle class="bq-twinkle" cx="204" cy="40" r="3" style="animation-delay:1.7s"/>
+    </g>
+
+    <polygon points="108,165 200,118 292,165 245,355 155,355" fill="url(#${uid}paperBack)" opacity=".92"/>
+
+    <g stroke="#5f9c7b" stroke-width="4.5" stroke-linecap="round">
+      <path class="b-stem" d="M200 325 C195 250, 150 215, 130 165" style="animation-delay:.05s"/>
+      <path class="b-stem" d="M200 325 C205 245, 250 215, 272 162" style="animation-delay:.12s"/>
+      <path class="b-stem" d="M200 325 C200 245, 200 180, 200 112" style="animation-delay:.18s"/>
+      <path class="b-stem" d="M200 325 C175 260, 128 235, 108 205" style="animation-delay:.22s"/>
+      <path class="b-stem" d="M200 325 C225 260, 272 235, 294 202" style="animation-delay:.25s"/>
+      <path class="b-stem" d="M200 325 C185 240, 165 185, 160 132" style="animation-delay:.28s"/>
+      <path class="b-stem" d="M200 325 C215 240, 235 185, 240 132" style="animation-delay:.32s"/>
+    </g>
+
+    <g fill="#7bb895" opacity=".95">
+      <ellipse class="bloom" cx="116" cy="212" rx="22" ry="11" transform="rotate(-35 116 212)" style="animation-delay:.45s"/>
+      <ellipse class="bloom" cx="284" cy="212" rx="22" ry="11" transform="rotate(35 284 212)" style="animation-delay:.48s"/>
+      <ellipse class="bloom" cx="136" cy="148" rx="18" ry="9" transform="rotate(-55 136 148)" style="animation-delay:.5s"/>
+      <ellipse class="bloom" cx="264" cy="148" rx="18" ry="9" transform="rotate(55 264 148)" style="animation-delay:.52s"/>
+      <ellipse class="bloom" cx="172" cy="108" rx="15" ry="8" transform="rotate(-65 172 108)" style="animation-delay:.55s"/>
+      <ellipse class="bloom" cx="228" cy="108" rx="15" ry="8" transform="rotate(65 228 108)" style="animation-delay:.57s"/>
+    </g>
+
+    <g fill="#fffafc" filter="url(#${uid}softGlow)">
+      <circle class="bloom" cx="118" cy="168" r="5" style="animation-delay:.95s"/>
+      <circle class="bloom" cx="282" cy="168" r="5" style="animation-delay:1.05s"/>
+      <circle class="bloom" cx="182" cy="96" r="4.5" style="animation-delay:1.15s"/>
+      <circle class="bloom" cx="218" cy="96" r="4.5" style="animation-delay:1.2s"/>
+      <circle class="bloom" cx="200" cy="230" r="4.5" style="animation-delay:1.32s"/>
+    </g>
+
+    <g id="${uid}flowers"></g>
+
+    <path d="M104,218 L200,268 L296,218 L240,382 L160,382 Z" fill="url(#${uid}paperFront)" opacity=".97"/>
+    <path d="M104,218 L195,288 L158,382 Z" fill="url(#${uid}paperFold)" opacity=".88"/>
+    <path d="M296,218 L205,288 L242,382 Z" fill="url(#${uid}paperFold)" opacity=".82"/>
+    <path d="M158,358 L242,358 L254,412 Q200,425 146,412 Z" fill="url(#${uid}paperBack)"/>
+
+    <rect x="155" y="346" width="90" height="18" rx="9" fill="url(#${uid}ribbonGrad)"/>
+    <path d="M200,355 C168,325 138,342 152,366 C164,380 188,366 200,355 Z" fill="#f072a6"/>
+    <path d="M200,355 C232,325 262,342 248,366 C236,380 212,366 200,355 Z" fill="#e56298"/>
+    <path d="M192,362 C182,388 170,404 162,418 L178,412 L198,366 Z" fill="#d9548b"/>
+    <path d="M208,362 C218,388 230,404 238,418 L222,412 L202,366 Z" fill="#d9548b"/>
+    <circle cx="200" cy="355" r="10" fill="#ff9cc4" stroke="#c84c82" stroke-width="1.5"/>
+
+    <g transform="rotate(-6 254 388)">
+      <line x1="212" y1="358" x2="246" y2="375" stroke="#fff0f6" stroke-width="1.6"/>
+      <rect x="228" y="374" width="90" height="32" rx="8" fill="#fffaf7" stroke="#f0b6cf" stroke-width="1.5"/>
+      <text x="273" y="394" text-anchor="middle" fill="#b45a84" font-size="10.5" font-weight="800" font-family="ui-rounded, sans-serif">Charmaine ♡</text>
+    </g>
+  `;
+
+  const layer = document.getElementById(uid + 'flowers');
+  const flowers = [
+    {cx:200, cy:120, r:36, grad:`url(#${uid}roseDeep)`, delay:.55},
+    {cx:154, cy:140, r:31, grad:`url(#${uid}roseBlush)`, delay:.68},
+    {cx:246, cy:140, r:31, grad:`url(#${uid}roseLav)`, delay:.74},
+    {cx:128, cy:182, r:28, grad:`url(#${uid}roseDeep)`, delay:.82},
+    {cx:272, cy:182, r:28, grad:`url(#${uid}roseBlush)`, delay:.88},
+    {cx:175, cy:186, r:32, grad:`url(#${uid}roseLav)`, delay:.94},
+    {cx:228, cy:186, r:32, grad:`url(#${uid}roseDeep)`, delay:1.0},
+    {cx:200, cy:162, r:34, grad:`url(#${uid}roseBlush)`, delay:1.08},
+    {cx:150, cy:216, r:24, grad:`url(#${uid}roseDeep)`, delay:1.14},
+    {cx:250, cy:216, r:24, grad:`url(#${uid}roseLav)`, delay:1.2},
+    {cx:200, cy:212, r:27, grad:`url(#${uid}roseBlush)`, delay:1.26}
+  ];
+
+  flowers.forEach(f => {
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('class', 'bloom');
+    g.style.animationDelay = f.delay + 's';
+
+    for (let i = 0; i < 6; i++) {
+      const angle = (i * 60) * Math.PI / 180;
+      const px = f.cx + Math.cos(angle) * (f.r * 0.45);
+      const py = f.cy + Math.sin(angle) * (f.r * 0.45);
+      const petal = document.createElementNS(ns, 'ellipse');
+      petal.setAttribute('cx', px);
+      petal.setAttribute('cy', py);
+      petal.setAttribute('rx', f.r * 0.52);
+      petal.setAttribute('ry', f.r * 0.38);
+      petal.setAttribute('fill', f.grad);
+      petal.setAttribute('transform', `rotate(${i * 60} ${px} ${py})`);
+      petal.setAttribute('opacity', '0.96');
+      g.appendChild(petal);
+    }
+
+    const mid = document.createElementNS(ns, 'circle');
+    mid.setAttribute('cx', f.cx);
+    mid.setAttribute('cy', f.cy);
+    mid.setAttribute('r', f.r * 0.42);
+    mid.setAttribute('fill', '#fff0f6');
+    mid.setAttribute('opacity', '0.42');
+    g.appendChild(mid);
+
+    const core = document.createElementNS(ns, 'circle');
+    core.setAttribute('cx', f.cx);
+    core.setAttribute('cy', f.cy);
+    core.setAttribute('r', f.r * 0.24);
+    core.setAttribute('fill', f.grad);
+    g.appendChild(core);
+
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('cx', f.cx);
+    dot.setAttribute('cy', f.cy);
+    dot.setAttribute('r', f.r * 0.09);
+    dot.setAttribute('fill', '#ffe8a8');
+    g.appendChild(dot);
+
+    layer.appendChild(g);
+  });
+}
+
+let petalsStarted = false;
+function startFloatingPetals(){
+  if (petalsStarted) return;
+  petalsStarted = true;
+  const stages = [document.getElementById('bouquetStage'), document.getElementById('railBouquetStage')];
+  const icons = ['🌸','✨','♡','🌷'];
+  stages.forEach(stage => {
+    if (!stage) return;
+    for (let i = 0; i < 8; i++) {
+      const p = document.createElement('span');
+      p.className = 'bq-floating-petal';
+      p.textContent = icons[i % icons.length];
+      p.style.left = (Math.random() * 90) + '%';
+      p.style.top = '-20px';
+      p.style.fontSize = (11 + Math.random() * 10) + 'px';
+      p.style.animationDuration = (4.5 + Math.random() * 4.5) + 's';
+      p.style.animationDelay = (Math.random() * 4.5) + 's';
+      stage.appendChild(p);
+    }
+  });
+}
+
+function burstHearts(e){
+  const icons = ['💗','🌸','✨','♡','💖'];
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = (e.clientX + (Math.random() * 90 - 45)) + 'px';
+    el.style.bottom = (window.innerHeight - e.clientY - 10) + 'px';
+    el.style.fontSize = (16 + Math.random() * 16) + 'px';
+    el.style.animationDuration = (2.6 + Math.random() * 1.8) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4600);
+  }
+}
+
+const quests=[
+ {title:"Petal Puzzle",emoji:"🌸",question:"Which one of these doesn't belong in a dreamy flower garden?",choices:["🌷 Tulip","🌻 Sunflower","🌙 Moon","🌼 Daisy"],answer:2,success:"You found it! Even the moon came down to cheer you on. +1 heart ♡"},
+ {title:"Heart's Riddle",emoji:"🧩",question:"I can travel across any distance without moving. I can make someone smile with just a few words. What am I?",choices:["A suitcase","A loving message","A raincloud","A sleepy cat"],answer:1,success:"Exactly! A message from someone who cares can make the miles feel smaller. +1 heart ♡"},
+ {title:"Message in a Bottle",emoji:"💌",question:"If you could send one thing through the screen right now, what would make the distance feel smaller?",choices:["A warm hug","A pile of homework","A broken umbrella","A cold sandwich"],answer:0,success:"A warm hug, obviously! Sending you the biggest virtual one, Baby. +1 heart ♡"}
+];
+let current=0,completed=[false,false,false],hearts=0,clouds=0,answered=false;
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');sparkles();updateProgress();syncSideRail()}
+function updateProgress(){document.getElementById('count').textContent=hearts;document.getElementById('progress').style.width=(hearts/6*100)+'%'}
+function openQuest(n){current=n-1;document.getElementById('hub').classList.add('hidden');document.getElementById('challenge').classList.remove('hidden');renderQuest()}
+function renderQuest(){let q=quests[current];answered=false;document.getElementById('stage').textContent=`Quest ${current+1} of 3`;document.getElementById('challengeEmoji').textContent=q.emoji;document.getElementById('challengeTitle').textContent=q.title;document.getElementById('question').textContent=q.question;document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');document.querySelectorAll('.heart').forEach(x=>x.classList.remove('on'));let box=document.getElementById('choices');box.innerHTML='';q.choices.forEach((c,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=c;b.onclick=()=>choose(i,b);box.appendChild(b)})}
+function choose(i,button){if(answered)return;let q=quests[current];if(i===q.answer){answered=true;button.classList.add('correct');document.querySelectorAll('.choice').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent=q.success;document.getElementById('h'+(current+1)).classList.add('on');if(!completed[current]){completed[current]=true;hearts++;updateProgress()}document.getElementById('next').classList.remove('hidden');}else{button.classList.add('wrong');document.getElementById('feedback').textContent='Not quite, sweetheart. Try another answer ♡';setTimeout(()=>button.classList.remove('wrong'),350)}}
+function nextQuest(){document.getElementById('challenge').classList.add('hidden');if(current<2){document.getElementById('hub').classList.remove('hidden');let next=current+2;document.getElementById('beginQuest').textContent=completed[next-1]?'Replay next quest ♡':'Begin next quest ♡';document.getElementById('beginQuest').onclick=()=>openQuest(next);document.getElementById('qcard'+(current+1)).classList.add('done');if(current===2){document.getElementById('hub').classList.add('hidden');document.getElementById('sky').classList.remove('hidden')}}else{document.getElementById('sky').classList.remove('hidden')}}
+function backHub(){document.getElementById('challenge').classList.add('hidden');document.getElementById('hub').classList.remove('hidden')}
+function reveal(el,emoji,msg){if(el.dataset.open)return;el.dataset.open='1';el.innerHTML=`<div><span>${emoji}</span>${msg}</div>`;clouds++;document.getElementById('memoryStatus').textContent=`${clouds} of 3 clouds opened`;if(clouds===3){hearts+=3;updateProgress();document.getElementById('skyNext').classList.remove('hidden');document.getElementById('memoryStatus').textContent='All three clouds opened! You found 3 more hearts ♡'}}
+function showFinal(){document.getElementById('sky').classList.add('hidden');document.getElementById('final').classList.remove('hidden');sparkles()}
+function showSurprise(){document.getElementById('surprise').classList.remove('hidden');document.getElementById('surprise').scrollIntoView({behavior:'smooth',block:'start'})}
+function restart(){location.reload()}
+function sparkles(){for(let i=0;i<9;i++){let e=document.createElement('div');e.className='floaty';e.textContent=['♡','✧','🌸','✨'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=(Math.random()*3)+'s';e.style.fontSize=(16+Math.random()*18)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),10000)}}
+</script>
+</body>
+</html>
